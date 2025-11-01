@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Medical Heart Assistant</title>
+  <style>
+    :root{
+      --bg:#070809;
+      --card:#0b0c10;
+      --accent:#14B8A6;
+      --muted:#9aa3a3;
+      --text:#e6f0ef;
+    }
+    body{margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#040405 0%, #071018 100%); color:var(--text); height:100vh; display:flex; align-items:center; justify-content:center;}
+    .wrap{max-width:980px; width:95%; padding:28px; box-sizing:border-box; text-align:center;}
+    header{display:flex; align-items:center; gap:14px; justify-content:center; margin-bottom:18px;}
+    .logo{width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent), #0ea5a4); display:flex; align-items:center; justify-content:center; font-weight:700; color:#012; box-shadow:0 6px 20px rgba(20,184,166,0.12);}
+    h1{font-size:20px; margin:0;}
+    p.lead{color:var(--muted); margin:6px 0 18px;}
+    .frame-wrap{width:100%; display:flex; justify-content:center;}
+    iframe{width:420px; height:640px; border-radius:14px; border:0; box-shadow:0 10px 30px rgba(2,6,23,0.6); overflow:hidden;}
+    @media(max-width:600px){ iframe{width:95%; height:70vh;} .wrap{padding:14px;} h1{font-size:18px;} }
+    footer{margin-top:18px; color:var(--muted); font-size:13px;}
+    .notice{background:#061114; padding:10px 14px; border-radius:10px; color:var(--muted); font-size:13px; display:inline-block;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">MH</div>
+      <div style="text-align:left;">
+        <h1>🩺 Medical Heart Assistant</h1>
+        <p class="lead">Asistente médico (texto + voz) — urgencias, cardiología, neumología, neurología y gastro.</p>
+      </div>
+    </header>
+
+    <div class="frame-wrap">
+      <!-- The iframe hosts the widget isolated from Wix-like sandboxes -->
+      <iframe id="assistantFrame" srcdoc='
+        <!doctype html>
+        <html lang="es">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width,initial-scale=1" />
+          <style>html,body{height:100%;margin:0;background:#0b0c10;color:#e6f0ef;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;} </style>
+          <script async src="https://cdn.jsdelivr.net/npm/@vapi-ai/client-sdk-react@latest/dist/embed/widget.umd.js"></script>
+        </head>
+        <body>
+          <vapi-widget
+            public-key="231c0a3b-39ce-4b9e-9db7-18e34ec8d6fc"
+            assistant-id="45714b25-b9f7-4803-83b6-081cea07c28f"
+            mode="voice"
+            theme="dark"
+            base-bg-color="#0B0C10"
+            accent-color="#14B8A6"
+            cta-button-color="#14B8A6"
+            cta-button-text-color="#FFFFFF"
+            border-radius="large"
+            position="bottom-right"
+            title="🩺 Medical Heart Assistant"
+            start-button-text="Iniciar"
+            end-button-text="Finalizar"
+            chat-first-message="¡Hola! ¿Cómo estás? Soy Medical Heart y estoy listo para ser tu asistente. ¿En qué puedo ayudarte?"
+            chat-placeholder="Escribe tu consulta médica..."
+            voice-show-transcript="true"
+            consent-required="true"
+            consent-title="Términos y condiciones"
+            consent-content=\'Al hacer clic en "Aceptar" autorizas el uso de voz y datos según los términos del servicio. Esta herramienta brinda orientación y no sustituye una consulta médica profesional.\'
+            consent-storage-key="vapi_widget_consent"
+          ></vapi-widget>
+        </body>
+        </html>'
+        allow="microphone; autoplay; encrypted-media; camera"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+      ></iframe>
+    </div>
+
+    <footer>
+      <div class="notice">Si el micrófono no funciona, abre esta página en una nueva pestaña y acepta el permiso del navegador.</div>
+      <div style="margin-top:10px; font-size:13px; color:var(--muted);">Puedes usar este enlace en tu sitio Wix (Botón → Enlace externo) para abrir el asistente completo.</div>
+    </footer>
+  </div>
+</body>
+</html>
